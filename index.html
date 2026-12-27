@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Тарелка Адама" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <title>Тарелка Адама — BLW Прикорм</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%235B6D4E'/%3E%3Ccircle cx='60' cy='62' r='36' fill='%23FAF7F2'/%3E%3Ccircle cx='60' cy='62' r='26' fill='none' stroke='%23C8A86B' stroke-width='2.5' stroke-dasharray='4 4'/%3E%3Cpath d='M48 64c0-10 8-18 18-18 2 10-4 20-16 22-1.5.2-2-1.5-2-4z' fill='%235B6D4E'/%3E%3Cpath d='M50 67c6-6 12-12 16-18' stroke='%23FAF7F2' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link id="dynamic-touch-icon" rel="apple-touch-icon" href="" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE7;
+      --border: #E8E1D5;
+      --text: #2C2A26;
+      --text-muted: #767065;
+      --primary: #5B6D4E;
+      --primary-dark: #46553B;
+      --primary-light: #EBF0E6;
+      --accent: #C88A5A;
+      --accent-light: #F9EFE6;
+      --gold: #BFA065;
+      --danger: #C95B5B;
+      --danger-light: #FDF0F0;
+      --warn: #C98A32;
+      --warn-light: #FCF4E6;
+      --ok: #4E7D57;
+      --ok-light: #E8F4EB;
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 2px 12px rgba(44, 42, 38, 0.05);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      padding-bottom: calc(82px + var(--safe-bottom));
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      box-shadow: 0 2px 8px rgba(91, 109, 78, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 17px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+      background: var(--surface-soft);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Progress */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .progress-card {
+      background: linear-gradient(135deg, #5B6D4E 0%, #4A5A3F 100%);
+      color: #fff;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-card::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      top: -28px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .progress-title {
+      font-size: 13px;
+      opacity: 0.88;
+      margin-bottom: 2px;
+    }
+
+    .progress-count {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .progress-count span {
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.82;
+    }
+
+    .progress-stats-mini {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      opacity: 0.92;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: #E8D5A7;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Search & Chips */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 11px 36px 11px 38px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      padding: 4px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 13px;
+      padding: 10px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-danger {
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #F2D2D2;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .chip.allergen-chip.active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    /* Product List */
+    .category-header {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 16px 2px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .product-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .product-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .product-item:active {
+      transform: scale(0.985);
+    }
+
+    .product-item.status-introduced {
+      border-color: #C7D7BC;
+      background: #FCFDFB;
+    }
+
+    .product-item.status-tried {
+      border-color: #E5D4B3;
+      background: #FFFDF8;
+    }
+
+    .prod-emoji {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .prod-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .prod-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .prod-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-allergen {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .badge-introduced {
+      background: var(--ok-light);
+      color: var(--ok);
+    }
+
+    .badge-tried {
+      background: var(--warn-light);
+      color: var(--warn);
+    }
+
+    .badge-new {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .badge-reaction-warn {
+      background: #FDE4E4;
+      color: #B43838;
+    }
+
+    .prod-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .quick-plus {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .quick-plus:active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Allergen Big 9 Cards */
+    .allergen-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .allergen-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .allergen-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .allergen-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .exposure-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+    }
+
+    .exposure-dot.filled {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .exposure-dot.warn {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .allergen-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .mini-prod-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-prod-pill.done {
+      background: var(--ok-light);
+      border-color: #C5DFCB;
+      color: var(--ok);
+    }
+
+    /* Recipes */
+    .recipe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .recipe-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .recipe-title {
+      font-weight: 700;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .fav-btn {
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 2px 4px;
+      line-height: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tag-pill {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 500;
+    }
+
+    .recipe-ing-preview {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Diary */
+    .date-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .date-center {
+      text-align: center;
+      flex: 1;
+    }
+
+    .date-label {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .date-input-hidden {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-family: inherit;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .meal-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .meal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .meal-title {
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .meal-add-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .diary-entry {
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: var(--bg);
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .diary-entry-text {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .diary-entry-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .diary-del {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 2px 5px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + var(--safe-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-item .nav-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 32, 28, 0.48);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 18px;
+      }
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      border-radius: 22px 22px 0 0;
+      overflow-y: auto;
+      padding: 16px 18px calc(22px + var(--safe-bottom));
+      animation: slideUp 0.2s ease;
+    }
+
+    @media (min-width: 600px) {
+      .modal-sheet {
+        border-radius: 20px;
+        padding: 20px 22px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(28px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border);
+      margin: 0 auto 12px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .seg-btn {
+      padding: 9px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .seg-btn.active-ok {
+      background: var(--ok);
+      color: #fff;
+      border-color: var(--ok);
+    }
+
+    .seg-btn.active-warn {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .counter-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cnt-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .cnt-val {
+      font-size: 18px;
+      font-weight: 700;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .blw-tip-box {
+      background: var(--primary-light);
+      border: 1px solid #D4E0CB;
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 13px;
+    }
+
+    .blw-tip-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .blw-tip-line {
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    .blw-tip-line strong {
+      color: var(--primary-dark);
+    }
+
+    .tag-check-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag-check {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tag-check.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .picker-list {
+      max-height: 190px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      background: var(--bg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .picker-item {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .picker-item.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions > button {
+      flex: 1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .info-banner {
+      background: var(--accent-light);
+      border: 1px solid #EBD7C3;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #6B4A2E;
+      margin-bottom: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(88px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #2C2A26;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">🥑</div>
+        <div>
+          <h1>Тарелка Адама</h1>
+          <div class="brand-sub" id="headerSubtitle">BLW-прикорм · 100 первых продуктов</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="icon-btn" onclick="openSettingsModal()" title="Бэкап и настройки">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: PRODUCTS -->
+    <section id="tab-products" class="tab-panel active">
+      <div class="card progress-card">
+        <div class="progress-top">
+          <div>
+            <div class="progress-title">Знакомство с продуктами</div>
+            <div class="progress-count"><span id="statTriedCount" style="font-size:26px;opacity:1;">0</span> <span id="statTotalCount">из 100</span></div>
+          </div>
+          <div class="progress-stats-mini">
+            <div>✅ Введено: <strong id="statIntroducedCount">0</strong></div>
+            <div>⚠️ Аллергены: <strong id="statAllergensCount">0/9</strong></div>
+          </div>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="prodSearch" placeholder="Найти продукт..." oninput="renderProducts()" />
+          <button class="search-clear" id="prodSearchClear" onclick="clearProdSearch()">✕</button>
+        </div>
+        <button class="btn-primary" onclick="openAddProductModal()">+ Свой</button>
+      </div>
+
+      <div class="chips-scroll" id="statusFilterChips">
+        <button class="chip active" data-filter="all" onclick="setStatusFilter('all', this)">Все</button>
+        <button class="chip" data-filter="new" onclick="setStatusFilter('new', this)">Новые</button>
+        <button class="chip" data-filter="tried" onclick="setStatusFilter('tried', this)">Пробовал</button>
+        <button class="chip" data-filter="introduced" onclick="setStatusFilter('introduced', this)">Введены ✅</button>
+        <button class="chip allergen-chip" data-filter="allergen" onclick="setStatusFilter('allergen', this)">Аллергены ⚠️</button>
+        <button class="chip" data-filter="liked" onclick="setStatusFilter('liked', this)">Любимые 😋</button>
+      </div>
+
+      <div class="chips-scroll" id="categoryFilterChips"></div>
+
+      <div id="productsListContainer"></div>
+    </section>
+
+    <!-- TAB 2: ALLERGENS -->
+    <section id="tab-allergens" class="tab-panel">
+      <div class="info-banner">
+        <strong>Большая девятка аллергенов.</strong> В BLW каждый аллерген вводят по одному в первой половине дня (3+ раза подряд для проверки), а затем регулярно поддерживают в рационе.
+      </div>
+      <div id="allergensContainer"></div>
+    </section>
+
+    <!-- TAB 3: RECIPES -->
+    <section id="tab-recipes" class="tab-panel">
+      <div class="search-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="recipeSearch" placeholder="Поиск по названию или ингредиенту..." oninput="renderRecipes()" />
+          <button class="search-clear" id="recipeSearchClear" onclick="clearRecipeSearch()">✕</button>
+        </div>
+        <button class="btn-primary" onclick="openRecipeFormModal()">+ Рецепт</button>
+      </div>
+
+      <div class="chips-scroll" id="recipeTagChips">
+        <button class="chip active" onclick="setRecipeFilter('all', this)">Все</button>
+        <button class="chip" onclick="setRecipeFilter('fav', this)">Адаму зашло ❤️</button>
+        <button class="chip" onclick="setRecipeFilter('Завтрак', this)">Завтрак</button>
+        <button class="chip" onclick="setRecipeFilter('Обед', this)">Обед</button>
+        <button class="chip" onclick="setRecipeFilter('Ужин', this)">Ужин</button>
+        <button class="chip" onclick="setRecipeFilter('Перекус', this)">Перекус</button>
+        <button class="chip" onclick="setRecipeFilter('В заморозку', this)">В заморозку ❄️</button>
+      </div>
+
+      <div id="recipesListContainer"></div>
+    </section>
+
+    <!-- TAB 4: DIARY -->
+    <section id="tab-diary" class="tab-panel">
+      <div class="date-nav">
+        <button class="icon-btn" onclick="shiftDiaryDate(-1)">‹</button>
+        <div class="date-center">
+          <div class="date-label" id="diaryDateLabel">Сегодня</div>
+          <input type="date" id="diaryDateInput" class="date-input-hidden" onchange="onDiaryDatePick()" />
+        </div>
+        <button class="icon-btn" onclick="shiftDiaryDate(1)">›</button>
+      </div>
+
+      <div class="card" style="padding: 11px 14px; display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+        <span>Разнообразие за 7 дней:</span>
+        <strong id="weeklyVarietyStat" style="color: var(--primary-dark);">0 продуктов</strong>
+      </div>
+
+      <div id="diaryMealsContainer"></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" onclick="switchTab('products', this)">
+        <span class="nav-icon">🥦</span>
+        <span>Продукты</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('allergens', this)">
+        <span class="nav-icon">🛡️</span>
+        <span>Аллергены</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('recipes', this)">
+        <span class="nav-icon">📖</span>
+        <span>Рецепты</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('diary', this)">
+        <span class="nav-icon">🍽️</span>
+        <span>Дневник</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-backdrop" id="productModal" onclick="backdropClose(event, 'productModal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title" id="pmTitle">🥑 Продукт</h2>
+        <button class="close-btn" onclick="closeModal('productModal')">✕</button>
+      </div>
+
+      <div id="pmAllergenBanner" style="display:none; margin-bottom:12px;">
+        <span class="badge badge-allergen" style="font-size:12.5px; padding:4px 10px;" id="pmAllergenBadge">⚠️ Аллерген</span>
+      </div>
+
+      <div class="blw-tip-box">
+        <div class="blw-tip-title">Шпаргалка безопасной подачи (BLW)</div>
+        <div class="blw-tip-line"><strong>6–8 мес.:</strong> <span id="pmTip6"></span></div>
+        <div class="blw-tip-line"><strong>9+ мес.:</strong> <span id="pmTip9"></span></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Статус знакомства</label>
+        <div class="seg-row" id="pmStatusRow">
+          <button class="seg-btn" data-val="new" onclick="pmSetStatus('new')">Не пробовал</button>
+          <button class="seg-btn" data-val="tried" onclick="pmSetStatus('tried')">Пробовал</button>
+          <button class="seg-btn" data-val="introduced" onclick="pmSetStatus('introduced')">Введён ✅</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="counter-box">
+          <div>
+            <div style="font-weight:600; font-size:14px;">Количество предложений</div>
+            <div style="font-size:12px; color:var(--text-muted);">В BLW норма — предлагать 5–10 раз</div>
+          </div>
+          <div class="counter-controls">
+            <button class="cnt-btn" onclick="pmChangeCount(-1)">−</button>
+            <span class="cnt-val" id="pmCount">0</span>
+            <button class="cnt-btn" onclick="pmChangeCount(1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Вкус и реакция Адама</label>
+        <div class="seg-row" id="pmTasteRow">
+          <button class="seg-btn" data-val="liked" onclick="pmSetTaste('liked')">😋 Зашло</button>
+          <button class="seg-btn" data-val="neutral" onclick="pmSetTaste('neutral')">😐 Нейтрально</button>
+          <button class="seg-btn" data-val="refused" onclick="pmSetTaste('refused')">🙅 Отказ</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Реакция организма</label>
+        <div class="seg-row" id="pmReactionRow">
+          <button class="seg-btn" data-val="clean" onclick="pmSetReaction('clean')">✅ Чисто</button>
+          <button class="seg-btn" data-val="rash" onclick="pmSetReaction('rash')">🔴 Сыпь</button>
+          <button class="seg-btn" data-val="gi" onclick="pmSetReaction('gi')">🤢 ЖКТ</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Дата первой пробы</label>
+        <input type="date" class="input" id="pmFirstDate" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Заметки (подача, реакция, с чем сочетали)</label>
+        <textarea class="textarea" id="pmNotes" placeholder="Например: ел с удовольствием брусочками на пару..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="pmQuickAddToDiary()">🍽️ В дневник сегодня</button>
+        <button class="btn-primary" onclick="saveProductDetail()">Сохранить</button>
+      </div>
+      <div id="pmDeleteWrap" style="margin-top:10px; display:none;">
+        <button class="btn-danger" style="width:100%;" onclick="deleteCustomProduct()">Удалить свой продукт</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD CUSTOM PRODUCT MODAL -->
+  <div class="modal-backdrop" id="addProductModal" onclick="backdropClose(event, 'addProductModal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title">➕ Новый продукт</h2>
+        <button class="close-btn" onclick="closeModal('addProductModal')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Название продукта *</label>
+        <input type="text" class="input" id="newProdName" placeholder="Например: Пастернак" />
+      </div>
+
+      <div style="display:grid; grid-template-columns: 90px 1fr; gap:10px;">
+        <div class="form-group">
+          <label class="form-label">Иконка</label>
+          <input type="text" class="input" id="newProdEmoji" value="🥗" style="text-align:center; font-size:20px;" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Категория</label>
+          <select class="select" id="newProdCat">
+            <option value="Овощи">Овощи</option>
+            <option value="Фрукты и ягоды">Фрукты и ягоды</option>
+            <option value="Белки и бобовые">Белки и бобовые</option>
+            <option value="Злаки и крупы">Злаки и крупы</option>
+            <option value="Молочные продукты">Молочные продукты</option>
+            <option value="Орехи, семена и жиры">Орехи, семена и жиры</option>
+            <option value="Специи и зелень">Специи и зелень</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Аллерген (если относится к Большой девятке)</label>
+        <select class="select" id="newProdAllergen">
+          <option value="">Не является основным аллергеном</option>
+          <option value="Яйцо">Яйцо</option>
+          <option value="Молочное">Молочное</option>
+          <option value="Пшеница">Пшеница / глютен</option>
+          <option value="Рыба">Рыба</option>
+          <option value="Морепродукты">Морепродукты</option>
+          <option value="Арахис">Арахис</option>
+          <option value="Орехи">Древесные орехи</option>
+          <option value="Кунжут">Кунжут</option>
+          <option value="Соя">Соя</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Подача 6–8 мес. (необязательно)</label>
+        <input type="text" class="input" id="newProdTip6" placeholder="Брусочки мягкой готовности (давятся пальцами)" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Подача 9+ мес. (необязательно)</label>
+        <input type="text" class="input" id="newProdTip9" placeholder="Небольшие мягкие кусочки для пинцетного захвата" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('addProductModal')">Отмена</button>
+        <button class="btn-primary" onclick="createCustomProduct()">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECIPE VIEW MODAL -->
+  <div class="modal-backdrop" id="recipeViewModal" onclick="backdropClose(event, 'recipeViewModal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title" id="rvTitle">Рецепт</h2>
+        <button class="close-btn" onclick="closeModal('recipeViewModal')">✕</button>
+      </div>
+      <div class="tag-row" id="rvTags"></div>
+      <div class="form-group">
+        <label class="form-label">Ингредиенты</label>
+        <div class="card" style="background:var(--bg); padding:11px 13px; white-space:pre-line; margin-bottom:0;" id="rvIngredients"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Приготовление</label>
+        <div class="card" style="background:var(--bg); padding:11px 13px; white-space:pre-line; margin-bottom:0;" id="rvSteps"></div>
+      </div>
+      <div class="form-group" id="rvNoteWrap" style="display:none;">
+        <label class="form-label">Заметка</label>
+        <div style="font-size:14px; color:var(--text-muted);" id="rvNote"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="addViewedRecipeToDiary()">🍽️ В дневник</button>
+        <button class="btn-secondary" onclick="editViewedRecipe()">✏️ Изменить</button>
+        <button class="btn-danger" style="flex:0.5;" onclick="deleteViewedRecipe()">🗑️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECIPE ADD/EDIT MODAL -->
+  <div class="modal-backdrop" id="recipeFormModal" onclick="backdropClose(event, 'recipeFormModal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title" id="rfModalTitle">📖 Новый рецепт</h2>
+        <button class="close-btn" onclick="closeModal('recipeFormModal')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Название *</label>
+        <input type="text" class="input" id="rfTitle" placeholder="Например: Суфле из индейки и кабачка" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Теги</label>
+        <div class="tag-check-wrap" id="rfTagsWrap"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Ингредиенты (через запятую или с новой строки)</label>
+        <textarea class="textarea" id="rfIngredients" placeholder="Фарш индейки — 150 г&#10;Яйцо — 1 шт&#10;Кабачок — 50 г"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Приготовление (можно просто вставить текст целиком)</label>
+        <textarea class="textarea" style="min-height:110px;" id="rfSteps" placeholder="1. Смешать всё в блендере...&#10;2. Готовить на пару 20 минут..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Заметка / подача</label>
+        <input type="text" class="input" id="rfNote" placeholder="Например: отлично замораживается порциями" />
+      </div>
+
+      <div class="form-group">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; font-weight:600;">
+          <input type="checkbox" id="rfFav" style="width:18px; height:18px; accent-color:var(--primary);" />
+          Адаму зашло ❤️
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('recipeFormModal')">Отмена</button>
+        <button class="btn-primary" onclick="saveRecipeForm()">Сохранить рецепт</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIARY ADD MEAL MODAL -->
+  <div class="modal-backdrop" id="diaryModal" onclick="backdropClose(event, 'diaryModal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title" id="dmTitle">🍽️ Добавить приём пищи</h2>
+        <button class="close-btn" onclick="closeModal('diaryModal')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Быстрый выбор продуктов из базы</label>
+        <input type="text" class="input" id="dmProdSearch" placeholder="Начните вводить продукт..." oninput="renderDiaryProductPicker()" style="margin-bottom:7px;" />
+        <div class="picker-list" id="dmProdPicker"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Или выбрать сохранённый рецепт</label>
+        <select class="select" id="dmRecipeSelect">
+          <option value="">— Не выбран —</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Своя запись (если нужно дописать)</label>
+        <input type="text" class="input" id="dmCustomText" placeholder="Например: каша овсяная с тёртой грушей" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Заметка к приёму пищи</label>
+        <input type="text" class="input" id="dmNote" placeholder="Сколько съел, как реагировал..." />
+      </div>
+
+      <div class="form-group">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13.5px;">
+          <input type="checkbox" id="dmAutoCount" checked style="width:17px; height:17px; accent-color:var(--primary);" />
+          Автоматически +1 к счётчику выбранных продуктов
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('diaryModal')">Отмена</button>
+        <button class="btn-primary" onclick="saveDiaryEntry()">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS & BACKUP MODAL -->
+  <div class="modal-backdrop" id="settingsModal" onclick="backdropClose(event, 'settingsModal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title">⚙️ Данные и резервная копия</h2>
+        <button class="close-btn" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+
+      <p style="font-size:13.5px; color:var(--text-muted); margin-top:0;">
+        Все записи хранятся прямо на вашем устройстве и работают даже без интернета. Чтобы не потерять историю при смене телефона или перенести её на ноутбук, сохраняйте резервную копию.
+      </p>
+
+      <div style="display:flex; flex-direction:column; gap:9px; margin-bottom:16px;">
+        <button class="btn-primary" style="width:100%; padding:12px;" onclick="exportBackupJSON()">💾 Скачать резервную копию (JSON)</button>
+        <button class="btn-secondary" style="width:100%; padding:12px;" onclick="document.getElementById('importFileInput').click()">📂 Загрузить из резервной копии</button>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+        <button class="btn-secondary" style="width:100%; padding:12px;" onclick="copySummaryText()">📋 Скопировать отчёт (введённые продукты)</button>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+      <button class="btn-danger" style="width:100%;" onclick="resetAllData()">Сбросить все отметки к началу</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Сохранено</div>
+
+  <script>
+    // =====================================================
+    // 1. INITIAL DATA: 100 FIRST BLW FOODS + BIG 9 ALLERGENS
+    // =====================================================
+    const STORAGE_KEY = 'tarelka_adama_blw_v1';
+
+    const CATEGORIES = [
+      'Овощи',
+      'Фрукты и ягоды',
+      'Белки и бобовые',
+      'Злаки и крупы',
+      'Молочные продукты',
+      'Орехи, семена и жиры',
+      'Специи и зелень'
+    ];
+
+    const BIG9_ALLERGENS = [
+      { id: 'Яйцо', emoji: '🥚', desc: 'Хорошо проваренный белок и желток (омлет, суфле, вкрутую).' },
+      { id: 'Молочное', emoji: '🥛', desc: 'Йогурт, творог, рикотта, масло (цельное молоко как напиток — после года).' },
+      { id: 'Пшеница', emoji: '🌾', desc: 'Каши, макароны, подсушенный хлеб, оладьи.' },
+      { id: 'Рыба', emoji: '🐟', desc: 'Тщательно проверенная на кости, запечённая или на пару.' },
+      { id: 'Арахис', emoji: '🥜', desc: 'Только гладкая паста без сахара (разведённая в каше/йогурте) или пудра.' },
+      { id: 'Орехи', emoji: '🌰', desc: 'Только в виде молотой пудры или тонкой гладкой пасты. Цельные — нельзя.' },
+      { id: 'Кунжут', emoji: '🫙', desc: 'Паста тахини, разведённая водой/йогуртом или добавленная в овощи.' },
+      { id: 'Соя', emoji: '🧈', desc: 'Брусочки мягкого или запечённого тофу.' },
+      { id: 'Морепродукты', emoji: '🦐', desc: 'Мелко рубленные в котлетках или крупные очищенные креветки на пробу.' }
+    ];
+
+    const RECIPE_TAGS = ['Завтрак', 'Обед', 'Ужин', 'Перекус', 'В заморозку'];
+
+    function makeProduct(id, name, category, emoji, allergen, tip6, tip9) {
+      return {
+        id, name, category, emoji,
+        allergen: allergen || '',
+        tip6, tip9,
+        status: 'new', // new | tried | introduced
+        count: 0,
+        taste: '', // liked | neutral | refused
+        reaction: '', // clean | rash | gi
+        firstDate: '',
+        notes: '',
+        custom: false
+      };
+    }
+
+    const DEFAULT_PRODUCTS = [
+      // Овощи (22)
+      makeProduct('veg_broccoli', 'Брокколи', 'Овощи', '🥦', '', 'Крупное соцветие на пару с «ножкой»-ручкой (легко давится пальцами).', 'Мелкие соцветия и кусочки, в оладьях или омлете.'),
+      makeProduct('veg_cauliflower', 'Цветная капуста', 'Овощи', '🥦', '', 'Крупное соцветие на пару или запечённое до полной мягкости.', 'Небольшие кусочки, запеканки, суфле.'),
+      makeProduct('veg_zucchini', 'Кабачок / цукини', 'Овощи', '🥒', '', 'Брусочки размером с 2 пальца на пару или запечённые (можно оставить часть кожуры для захвата).', 'Мягкие кубики, полукружия, оладьи.'),
+      makeProduct('veg_pumpkin', 'Тыква', 'Овощи', '🎃', '', 'Запечённые до мягкости брусочки (без жёсткой корки) или пюре на предзаполненной ложке.', 'Мягкие кубики, в суфле, кашах и маффинах.'),
+      makeProduct('veg_carrot', 'Морковь', 'Овощи', '🥕', '', 'Только термически обработанная! Брусочки на пару, чтобы легко разминались пальцами.', 'Мягкие брусочки или монетки, мелко натёртая в котлетках.'),
+      makeProduct('veg_sweetpotato', 'Батат', 'Овощи', '🍠', '', 'Запечённые мягкие дольки без кожуры, сбрызнутые оливковым маслом.', 'Мягкие кубики, дольки, оладьи.'),
+      makeProduct('veg_potato', 'Картофель', 'Овощи', '🥔', '', 'Отварные или запечённые мягкие дольки без кожуры.', 'Кубики, картофельно-рыбные котлетки, пюре.'),
+      makeProduct('veg_cucumber', 'Огурец', 'Овощи', '🥒', '', 'Крупный очищенный брусок (четвертинка вдоль) для обсасывания, следить за откусыванием.', 'Тонкие полукружия или соломка без кожуры.'),
+      makeProduct('veg_tomato', 'Помидор', 'Овощи', '🍅', '', 'Крупная четвертинка спелого помидора (кожуру лучше снять кипятком).', 'Мелкие кусочки; черри — только разрезанные на четвертинки вдоль!'),
+      makeProduct('veg_pepper', 'Болгарский перец', 'Овощи', '🫑', '', 'Запечённый до мягкости без кожицы, нарезанный широкими полосками.', 'Мягкие кусочки тушёного/запечённого перца или очень тонкие сырые полоски.'),
+      makeProduct('veg_avocado', 'Авокадо', 'Овощи', '🥑', '', 'Крупная долька спелого авокадо; можно обвалять в молотом льне или кокосовой стружке, чтобы не скользило.', 'Кубики спелого авокадо или намазка на тост.'),
+      makeProduct('veg_beet', 'Свёкла', 'Овощи', '🫜', '', 'Запечённые или отварные мягкие брусочки (готовить до полной мягкости).', 'Мягкие кубики, натёртая в оладьи или борщ без соли.'),
+      makeProduct('veg_peas', 'Зелёный горошек', 'Овощи', '🫛', '', 'Отварной и слегка раздавленный вилкой, либо в виде овощных котлеток.', 'Мягкий приплюснутый горошек (цельный лучше давить до 12 мес.).'),
+      makeProduct('veg_greenbeans', 'Стручковая фасоль', 'Овощи', '🫛', '', 'Отварная на пару до мягкости, подавать целым стручком.', 'Разрезанная на небольшие мягкие кусочки.'),
+      makeProduct('veg_spinach', 'Шпинат', 'Овощи', '🥬', '', 'Припущенный и мелко рубленный, добавленный в омлет, суфле, кашу или оладьи.', 'Тушёный в соусах, омлетах, котлетках и пасте.'),
+      makeProduct('veg_asparagus', 'Спаржа', 'Овощи', '🥦', '', 'Отварная/на пару до мягкости (жёсткий низ срезать), подавать целым стеблем.', 'Нарезанная мягкими кусочками.'),
+      makeProduct('veg_eggplant', 'Баклажан', 'Овощи', '🍆', '', 'Запечённый или тушёный без кожицы, широкими мягкими полосками.', 'Мягкие тушёные кубики или икра/намазка.'),
+      makeProduct('veg_corn', 'Кукуруза', 'Овощи', '🌽', '', 'Отварной початок (ребёнок обсасывает) или раздавленные зёрна в оладьях.', 'Мягкие зёрна (слегка раздавленные) в блюдах.'),
+      makeProduct('veg_cabbage', 'Белокочанная капуста', 'Овощи', '🥬', '', 'Тушёная до полной мягкости, в составе овощных котлеток или суфле.', 'Хорошо протушенная, мелко нарезанная.'),
+      makeProduct('veg_onion', 'Лук', 'Овощи', '🧅', '', 'Хорошо протушенный/запечённый в составе блюд для вкуса.', 'В тушёных блюдах, супах, котлетках.'),
+      makeProduct('veg_garlic', 'Чеснок', 'Овощи', '🧄', '', 'Запечённый или слегка протушенный в блюдах как ароматная добавка.', 'В соусах, овощах и мясных блюдах.'),
+      makeProduct('veg_celery', 'Сельдерей', 'Овощи', '🥬', '', 'Хорошо проваренный/тушёный до мягкости (волокна снять) в супах или рагу.', 'Мягкие тушёные кусочки в блюдах.'),
+
+      // Фрукты и ягоды (20)
+      makeProduct('fr_banana', 'Банан', 'Фрукты и ягоды', '🍌', '', 'Половинка банана (можно оставить часть кожуры снизу как ручку) или разделённый вдоль на 3 «пальчика».', 'Небольшие кусочки или мягкие кружочки, разрезанные пополам.'),
+      makeProduct('fr_apple', 'Яблоко', 'Фрукты и ягоды', '🍎', '', 'Сырое твёрдое — нельзя! Запечённые или паровые половинки/дольки без кожуры, либо мелко натёртое в кашу.', 'Запечённые/паровые кусочки или очень тонкие (прозрачные) слайсы.'),
+      makeProduct('fr_pear', 'Груша', 'Фрукты и ягоды', '🍐', '', 'Очень спелая мягкая (легко давится пальцами) очищенная долька, либо припущенная на пару.', 'Мягкие кубики спелой или запечённой груши.'),
+      makeProduct('fr_blueberry', 'Черника / голубика', 'Фрукты и ягоды', '🫐', '', 'Обязательно раздавить каждую ягоду пальцами в плоский «блинчик»!', 'Раздавленные ягоды или разрезанные на половинки/четвертинки.'),
+      makeProduct('fr_raspberry', 'Малина', 'Фрукты и ягоды', '🍓', '', 'Спелая малина — мягкая, можно слегка размять пальцами или давать целой крупной ягодой.', 'Целая спелая ягода или в йогурте/каше.'),
+      makeProduct('fr_strawberry', 'Клубника', 'Фрукты и ягоды', '🍓', '', 'Очень крупная мягкая ягода целиком (чтобы откусывать/обсасывать) или размятая вилкой.', 'Мелко нарезанная кусочками или четвертинками.'),
+      makeProduct('fr_peach', 'Персик', 'Фрукты и ягоды', '🍑', '', 'Очень спелая очищенная долька (или припущенная на пару, если плотный).', 'Мягкие кубики спелого персика.'),
+      makeProduct('fr_apricot', 'Абрикос', 'Фрукты и ягоды', '🍑', '', 'Половинка очень спелого мягкого абрикоса без косточки и кожицы.', 'Четвертинки или мягкие кусочки.'),
+      makeProduct('fr_plum', 'Слива', 'Фрукты и ягоды', '🟣', '', 'Четвертинка очень спелой мягкой сливы без косточки (кожицу лучше снять).', 'Мелкие мягкие кусочки без косточки.'),
+      makeProduct('fr_mango', 'Манго', 'Фрукты и ягоды', '🥭', '', 'Крупная долька спелого манго или косточка с небольшим слоем мякоти (удобно держать!).', 'Мягкие кубики спелого манго.'),
+      makeProduct('fr_kiwi', 'Киви', 'Фрукты и ягоды', '🥝', '', 'Половинка спелого очищенного киви (можно обвалять в овсяной крошке от скольжения).', 'Небольшие мягкие кусочки.'),
+      makeProduct('fr_orange', 'Апельсин', 'Фрукты и ягоды', '🍊', '', 'Крупная долька с кожурой (ребёнок высасывает сок) или очищенная от плёнок и косточек мякоть.', 'Кусочки мякоти без плёнок и косточек.'),
+      makeProduct('fr_tangerine', 'Мандарин', 'Фрукты и ягоды', '🍊', '', 'Дольки очищенные от плёнок и косточек, либо слегка размятые.', 'Мелкие кусочки мякоти без косточек и жёстких плёнок.'),
+      makeProduct('fr_watermelon', 'Арбуз', 'Фрукты и ягоды', '🍉', '', 'Тонкая широкая пластина (или треугольник) без косточек.', 'Небольшие кусочки без косточек.'),
+      makeProduct('fr_melon', 'Дыня', 'Фрукты и ягоды', '🍈', '', 'Тонкая мягкая долька очень спелой дыни без корки и семян.', 'Мягкие небольшие кусочки.'),
+      makeProduct('fr_grape', 'Виноград', 'Фрукты и ягоды', '🍇', '', 'Опасность подавиться! Только без косточек, очищенный и разрезанный вдоль на четвертинки + примятый.', 'Только разрезанный вдоль на четвертинки (до 4–5 лет!).'),
+      makeProduct('fr_blackberry', 'Ежевика', 'Фрукты и ягоды', '🫐', '', 'Крупные спелые ягоды разрезать вдоль пополам и слегка примять.', 'Половинки или четвертинки спелых ягод.'),
+      makeProduct('fr_cherry', 'Вишня / черешня', 'Фрукты и ягоды', '🍒', '', 'Без косточки, разрезанная на четвертинки и примятая (или протушенная в кашу).', 'Без косточки, разрезанная на четвертинки.'),
+      makeProduct('fr_fig', 'Инжир', 'Фрукты и ягоды', '🍈', '', 'Четвертинка спелого мягкого инжира (жёсткую шкурку снять).', 'Мелкие кусочки спелого инжира.'),
+      makeProduct('fr_persimmon', 'Хурма', 'Фрукты и ягоды', '🍅', '', 'Только невяжущая, очень спелая (как желе) — ложкой или мягкой долькой без кожицы.', 'Мягкие кусочки спелой хурмы без кожицы и косточек.'),
+
+      // Белки и бобовые (18)
+      makeProduct('pr_egg', 'Куриное яйцо', 'Белки и бобовые', '🥚', 'Яйцо', 'Полоски хорошо прожаренного омлета (шириной в 2 пальца) или мягкое паровое суфле.', 'Кусочки омлета, скрэмбл, четвертинки варёного яйца.'),
+      makeProduct('pr_turkey', 'Индейка', 'Белки и бобовые', '🍗', '', 'Мягкое паровое суфле, нежные котлетки из фарша (размером в 2 пальца) или очень мягкие волокна.', 'Небольшие мягкие кусочки, фрикадельки, тефтели.'),
+      makeProduct('pr_chicken', 'Курица', 'Белки и бобовые', '🍗', '', 'Нежные паровые котлетки/суфле или крупная ножка без кожи, хрящей и мелких косточек (после тушения).', 'Мелко порванные мягкие волокна, тефтельки, суфле.'),
+      makeProduct('pr_beef', 'Говядина', 'Белки и бобовые', '🥩', '', 'Крупный мягкий тушёный кусочек (поперёк волокон) или нежные котлетки из фарша с овощами.', 'Мягкие разварные волокна, сочные фрикадельки.'),
+      makeProduct('pr_pork', 'Свинина (вырезка)', 'Белки и бобовые', '🥩', '', 'Хорошо протушенная мягкая вырезка или паровые котлетки из постного фарша.', 'Нежные кусочки, тефтели.'),
+      makeProduct('pr_liver', 'Печень (индейки / говяжья)', 'Белки и бобовые', '🥩', '', 'Нежный домашний паштет на тосте/ложке или мягкое печёночное суфле.', 'Паштет, печёночные оладушки, мягкие кусочки.'),
+      makeProduct('pr_salmon', 'Лосось', 'Белки и бобовые', '🐟', 'Рыба', 'Тщательно проверить на кости! Крупный мягкий кусочек на пару/запечённый или рыбные котлетки.', 'Разобранные на мягкие хлопья кусочки, котлетки.'),
+      makeProduct('pr_cod', 'Треска / белая рыба', 'Белки и бобовые', '🐟', 'Рыба', 'Проверить на кости! Нежное филе на пару или мягкие котлетки с картофелем.', 'Мягкие кусочки филе, запеканка, фрикадельки.'),
+      makeProduct('pr_shrimp', 'Креветки', 'Белки и бобовые', '🦐', 'Морепродукты', 'Мелко нарубленные в составе мягких котлеток/оладий (целые мелкие — скользкие и упругие).', 'Мелко нарезанные мягкие кусочки (вдоль и поперёк).'),
+      makeProduct('pr_lentils', 'Красная чечевица', 'Белки и бобовые', '🫘', '', 'Разваренная в густую кашу на предзаполненной ложке или мягкие чечевичные оладьи/котлетки.', 'В супах-пюре, рагу, котлетках и соусах.'),
+      makeProduct('pr_chickpea', 'Нут', 'Белки и бобовые', '🫘', '', 'В виде нежного хумуса (намазка или ложкой) либо котлетки. Целые нутины обязательно давить!', 'Хорошо разваренный и приплюснутый нут, хумус, фалафель без корочки.'),
+      makeProduct('pr_beans', 'Фасоль', 'Белки и бобовые', '🫘', '', 'Хорошо разваренная, размятая в пасту или в котлетках.', 'Разваренная и слегка приплюснутая вилкой.'),
+      makeProduct('pr_tofu', 'Тофу', 'Белки и бобовые', '🧈', 'Соя', 'Брусочки мягкого или слегка запечённого тофу размером с 2 пальца.', 'Мягкие кубики или скрэмбл из тофу.'),
+      makeProduct('pr_rabbit', 'Кролик', 'Белки и бобовые', '🍗', '', 'Нежное паровое суфле или тушёное филе, разобранное на мягкие волокна.', 'Фрикадельки, тушёные мягкие кусочки.'),
+      makeProduct('pr_quailegg', 'Перепелиное яйцо', 'Белки и бобовые', '🥚', 'Яйцо', 'В омлете, суфле или размятое с авокадо (целое варёное опасно — круглое!).', 'Разрезанное минимум на четвертинки или в омлете.'),
+      makeProduct('pr_mackerel', 'Скумбрия', 'Белки и бобовые', '🐟', 'Рыба', 'Проверить кости! Запечённое филе, размятое в паштет или котлетки.', 'Мягкие хлопья филе без костей.'),
+      makeProduct('pr_veal', 'Телятина', 'Белки и бобовые', '🥩', '', 'Нежные паровые тефтельки или суфле.', 'Мягкие тушёные кусочки, фрикадельки.'),
+      makeProduct('pr_mung', 'Маш', 'Белки и бобовые', '🫘', '', 'Хорошо разваренный и размятый вилкой, в кашах или овощных оладьях.', 'Мягкий разваренный маш в супах и гарнирах.'),
+
+      // Злаки и крупы (13)
+      makeProduct('gr_oats', 'Овсянка', 'Злаки и крупы', '🥣', '', 'Густая каша на предзаполненной ложке (можно скатать мягкие шарики) или овсяно-банановые «пальчики».', 'Каша, мягкие оладьи, маффины без сахара.'),
+      makeProduct('gr_buckwheat', 'Гречка', 'Злаки и крупы', '🥣', '', 'Хорошо разваренная вязкая каша на ложке или гречневые котлетки с овощами.', 'Рассыпчатая мягкая гречка, в супах и запеканках.'),
+      makeProduct('gr_wheat', 'Пшеница / хлеб', 'Злаки и крупы', '🍞', 'Пшеница', 'Слегка подсушенный тост без семян и без соли/сахара, нарезанный полосками (с авокадо или рикоттой).', 'Кусочки подсушенного тоста, мягкие оладьи.'),
+      makeProduct('gr_rice', 'Рис', 'Злаки и крупы', '🍚', '', 'Хорошо разваренный мягкий рис, слепленный в небольшие удобные «котлетки»/брусочки, или на ложке.', 'В супах, тефтелях, мягких гарнирах.'),
+      makeProduct('gr_quinoa', 'Киноа', 'Злаки и крупы', '🥣', '', 'Хорошо промытая и разваренная, смешанная с авокадо/йогуртом (чтобы держалась на ложке) или в оладьях.', 'В гарнирах, котлетках и запеканках.'),
+      makeProduct('gr_millet', 'Пшено', 'Злаки и крупы', '🥣', '', 'Хорошо промытое (чтобы не горчило) и разваренное в мягкую кашу, отлично с тыквой.', 'Каша, запеканки.'),
+      makeProduct('gr_polenta', 'Кукурузная крупа / полента', 'Злаки и крупы', '🌽', '', 'Густая каша на ложке или остывшая полента, нарезанная мягкими брусочками.', 'Брусочки поленты, каша, мягкие маффины.'),
+      makeProduct('gr_barley', 'Перловка / ячмень', 'Злаки и крупы', '🌾', '', 'Долго разваренная до мягкости (лучше ячневая крупа — мельче).', 'Мягкая каша, в супах.'),
+      makeProduct('gr_couscous', 'Кускус', 'Злаки и крупы', '🥣', 'Пшеница', 'Смешать с оливковым маслом, йогуртом или овощным пюре, чтобы удобно брать рукой/ложкой.', 'Как гарнир или в овощных оладьях.'),
+      makeProduct('gr_bulgur', 'Булгур', 'Злаки и крупы', '🌾', 'Пшеница', 'Хорошо разваренный мелкий булгур с овощами или в тефтелях.', 'Мягкий гарнир, в супах и тефтелях.'),
+      makeProduct('gr_pasta', 'Макароны (фузилли)', 'Злаки и крупы', '🍝', 'Пшеница', 'Крупные спиральки (фузилли) или пенне, сваренные чуть мягче al dente (удобно держать в кулачке).', 'Спиральки, звёздочки, мягкие кусочки пасты с соусом.'),
+      makeProduct('gr_amaranth', 'Амарант', 'Злаки и крупы', '🥣', '', 'Хорошо разваренный в густую кашу или добавленный в оладьи/йогурт.', 'Каши, запеканки, выпечка без сахара.'),
+      makeProduct('gr_rye', 'Рожь', 'Злаки и крупы', '🍞', '', 'Полоски подсушенного ржаного хлеба без семян и с минимумом соли, или ржаная каша.', 'Кусочки тоста, домашние хлебцы.'),
+
+      // Молочные продукты (8)
+      makeProduct('da_yogurt', 'Натуральный йогурт', 'Молочные продукты', '🥛', 'Молочное', 'Густой греческий/натуральный йогурт без сахара (3–10%) на предзаполненной ложке.', 'С раздавленными ягодами, в оладьях, как соус.'),
+      makeProduct('da_cottage', 'Творог', 'Молочные продукты', '🥣', 'Молочное', 'Мягкий кремовый творог (или пробитый с фруктами) на ложке, в нежных сырниках на пару.', 'Мягкий творог, ленивые вареники, запеканки.'),
+      makeProduct('da_ricotta', 'Рикотта', 'Молочные продукты', '🧀', 'Молочное', 'Идеальна для старта! Тонко на тосте, на ложке или в составе мягких оладий с брокколи.', 'Намазка, начинка, запеканки, оладьи.'),
+      makeProduct('da_mozzarella', 'Моцарелла (свежая)', 'Молочные продукты', '🧀', 'Молочное', 'Тонкие полоски/волокна свежей мягкой моцареллы с низким содержанием натрия.', 'Мелкие кусочки или расплавленная в омлете/овощах.'),
+      makeProduct('da_kefir', 'Кефир', 'Молочные продукты', '🥛', 'Молочное', 'Небольшое количество в открытой чашке или в составе нежных оладий/вафель без сахара.', 'В чашке или в выпечке для малыша.'),
+      makeProduct('da_butter', 'Сливочное масло', 'Молочные продукты', '🧈', 'Молочное', 'Несолёное! Добавлять кусочком в тёплую кашу, овощи или тонким слоем на тост.', 'В каши, овощи, суфле и выпечку.'),
+      makeProduct('da_hardcheese', 'Твёрдый сыр (низкосолевой)', 'Молочные продукты', '🧀', 'Молочное', 'Тонко натёртый в омлет, макароны или овощи (кубики до года опасны из-за плотности и соли).', 'Мелко натёртый или тончайшие ломтики.'),
+      makeProduct('da_sourcream', 'Сметана', 'Молочные продукты', '🥣', 'Молочное', 'Добавка к овощам, суфле или мягким оладьям.', 'Как соус к котлеткам, запеканкам и супам.'),
+
+      // Орехи, семена и жиры (11)
+      makeProduct('nf_peanut', 'Арахисовая паста', 'Орехи, семена и жиры', '🥜', 'Арахис', '100% арахис без соли/сахара! Густую пасту с ложки НЕ давать — разводить тёплой водой/йогуртом или вмешивать в кашу.', 'В кашах, йогурте, тончайшим слоем на тосте или в оладьях.'),
+      makeProduct('nf_tahini', 'Тахини / кунжут', 'Орехи, семена и жиры', '🫙', 'Кунжут', 'Чайная ложка тахини, разведённая водой/йогуртом до жидкого соуса или добавленная в овощи/хумус.', 'В соусах, хумусе, кашах и овощах.'),
+      makeProduct('nf_almond', 'Миндальная паста / мука', 'Орехи, семена и жиры', '🌰', 'Орехи', 'Только гладкая паста, разведённая в каше/йогурте, или миндальная мука в оладьях.', 'В выпечке, кашах, тонко с йогуртом.'),
+      makeProduct('nf_walnut', 'Грецкий орех (молотый)', 'Орехи, семена и жиры', '🌰', 'Орехи', 'Измельчить в кофемолке в мелкую пудру и добавить щепотку в кашу, йогурт или фрукты.', 'Молотая пудра в кашах, оладьях, панировке авокадо.'),
+      makeProduct('nf_cashew', 'Кешью (паста)', 'Орехи, семена и жиры', '🌰', 'Орехи', 'Гладкая паста 100% кешью, разведённая в каше, йогурте или овощном соусе.', 'В соусах для пасты, кашах и десертах без сахара.'),
+      makeProduct('nf_hazelnut', 'Фундук (паста / мука)', 'Орехи, семена и жиры', '🌰', 'Орехи', 'Гладкая паста (без сахара/шоколада!), разведённая в каше или йогурте.', 'В кашах и домашней выпечке.'),
+      makeProduct('nf_oliveoil', 'Оливковое масло', 'Орехи, семена и жиры', '🫒', '', 'Extra Virgin — поливать паровые/запечённые овощи, добавлять в каши и суфле (полезные жиры!).', 'В овощи, пасту, супы и каши.'),
+      makeProduct('nf_chia', 'Семена чиа', 'Орехи, семена и жиры', '🌱', '', 'Только предварительно замоченные в воде/йогурте до мягкого геля (сухие не давать!).', 'В йогурте, овсянке, оладьях и пудингах.'),
+      makeProduct('nf_flax', 'Семена льна (молотые)', 'Орехи, семена и жиры', '🌱', '', 'Молотый лён — идеальная обсыпка для скользкого авокадо, банана или в кашу.', 'В каши, оладьи, обсыпку фруктов.'),
+      makeProduct('nf_pumpkinseed', 'Тыквенные семечки (молотые)', 'Орехи, семена и жиры', '🌱', '', 'Измельчённые в муку или в виде пасты (отличный источник железа и цинка!).', 'Молотые в кашах, оладьях и соусах.'),
+      makeProduct('nf_coconutoil', 'Кокосовое масло', 'Орехи, семена и жиры', '🥥', '', 'Чуть-чуть для запекания овощей/фруктов, оладий или в кашу.', 'Для готовки и в каши.'),
+
+      // Специи и зелень (8)
+      makeProduct('sp_dill', 'Укроп', 'Специи и зелень', '🌿', '', 'Мелко нарезанный в овощи, рыбу, суфле или омлет.', 'В супах, котлетках, овощах и йогуртовых соусах.'),
+      makeProduct('sp_parsley', 'Петрушка', 'Специи и зелень', '🌿', '', 'Мелко рубленная в мясные блюда, омлеты и тушёные овощи.', 'В тефтелях, супах и гарнирах.'),
+      makeProduct('sp_basil', 'Базилик', 'Специи и зелень', '🌿', '', 'Мелко нарезанный в томаты, пасту, кабачок или омлет.', 'В соусах, пасте и запечённых овощах.'),
+      makeProduct('sp_cinnamon', 'Корица (цейлонская)', 'Специи и зелень', '✨', '', 'Щепотка в овсянку, печёное яблоко, тыкву или банановые пальчики.', 'В кашах, фруктах и выпечке без сахара.'),
+      makeProduct('sp_oregano', 'Орегано', 'Специи и зелень', '🌿', '', 'Щепотка к запечённым овощам, курице или индейке.', 'В соусах, овощах и мясных блюдах.'),
+      makeProduct('sp_thyme', 'Тимьян', 'Специи и зелень', '🌿', '', 'Щепотка при запекании овощей, мяса или рыбы.', 'В рагу, супах и запечённых блюдах.'),
+      makeProduct('sp_paprika', 'Паприка сладкая', 'Специи и зелень', '🌶️', '', 'Щепотка неострой сладкой паприки на батат, картофель или индейку.', 'В котлетках, овощах и соусах.'),
+      makeProduct('sp_mint', 'Мята', 'Специи и зелень', '🌿', '', 'Мелко рубленная с зелёным горошком, йогуртом или фруктами.', 'В йогуртах, фруктовых тарелках и овощах.')
+    ];
+
+    const DEFAULT_RECIPES = [
+      {
+        id: 'rec_souffle',
+        title: 'Паровое суфле из индейки и кабачка',
+        tags: ['Обед', 'В заморозку'],
+        ingredients: 'Фарш индейки — 200 г\nКабачок (без семян и кожуры) — 80 г\nЯйцо — 1 шт.\nСметана или йогурт — 1 ст. л.\nУкроп — щепотка',
+        steps: '1. Кабачок натереть и слегка отжать лишний сок.\n2. Пробить в блендере фарш, яйцо, йогурт и кабачок до нежной кремовой массы.\n3. Разложить по силиконовым формочкам для маффинов.\n4. Готовить на пару 20–25 минут (или запечь на водяной бане при 180°C).\n5. Подавать тёплым, разрезав на удобные брусочки.',
+        note: 'Нежнейшая текстура для старта BLW. Отлично переносит заморозку.',
+        fav: true
+      },
+      {
+        id: 'rec_broccoli_fritters',
+        title: 'Нежные оладьи из брокколи и рикотты',
+        tags: ['Завтрак', 'Перекус', 'В заморозку'],
+        ingredients: 'Брокколи — 120 г\nРикотта — 2 ст. л.\nЯйцо — 1 шт.\nОвсяная или пшеничная мука — 2 ст. л.\nЩепотка укропа или орегано',
+        steps: '1. Брокколи отварить на пару до мягкости (7–8 минут) и мелко порубить ножом.\n2. Смешать брокколи, яйцо, рикотту, муку и зелень.\n3. Выкладывать ложкой на сухую (или слегка смазанную оливковым маслом) антипригарную сковороду.\n4. Готовить под крышкой на маленьком огне по 3 минуты с каждой стороны.',
+        note: 'Удобно держать в кулачке, не разваливаются.',
+        fav: false
+      },
+      {
+        id: 'rec_banana_fingers',
+        title: 'Бананово-овсяные пальчики',
+        tags: ['Завтрак', 'Перекус'],
+        ingredients: 'Спелый банан — 1 шт.\nЯйцо — 1 шт.\nОвсяные хлопья мелкие — 4–5 ст. л.\nЦейлонская корица — щепотка',
+        steps: '1. Размять банан вилкой, вмешать яйцо, овсянку и корицу.\n2. Дать постоять 5–7 минут, чтобы хлопья набухли.\n3. Выложить на пергамент полосками или в форму, запекать 15–18 минут при 180°C.\n4. Остудить и нарезать удобными «пальчиками».',
+        note: 'Можно добавить щепотку молотого грецкого ореха или чиа.',
+        fav: false
+      },
+      {
+        id: 'rec_roasted_veggies',
+        title: 'Запечённые овощные брусочки с оливковым маслом',
+        tags: ['Обед', 'Ужин'],
+        ingredients: 'Батат — 1/2 шт.\nМорковь — 1 шт.\nКабачок — 1/2 шт.\nОливковое масло — 1 ст. л.\nСладкая паприка и тимьян — по щепотке',
+        steps: '1. Нарезать овощи брусочками размером с два взрослых пальца.\n2. Перемешать с оливковым маслом и специями.\n3. Запекать на пергаменте при 190°C 25–30 минут (кабачок добавить через 10 минут), пока каждый кусочек не будет легко давиться между пальцами.',
+        note: 'Базовый гарнир, который можно есть всей семьёй (взрослым просто досолить в тарелке).',
+        fav: false
+      },
+      {
+        id: 'rec_salmon_patties',
+        title: 'Рыбные котлетки из лосося и картофеля',
+        tags: ['Обед', 'Ужин', 'В заморозку'],
+        ingredients: 'Филе лосося (без костей) — 150 г\nОтварной картофель — 1 крупный\nЯйцо (или желток) — 1 шт.\nУкроп — по вкусу',
+        steps: '1. Лосось приготовить на пару 10 минут, разобрать руками и тщательно проверить на кости.\n2. Картофель размять вилкой, смешать с лососем, яйцом и укропом.\n3. Сформировать небольшие продолговатые котлетки.\n4. Запечь при 180°C 15 минут на пергаменте.',
+        note: 'Удобно регулярно поддерживать аллерген «Рыба» в рационе.',
+        fav: false
+      }
+    ];
+
+    // =====================================================
+    // 2. STATE MANAGEMENT
+    // =====================================================
+    let state = {
+      products: [],
+      recipes: [],
+      diary: {} // { 'YYYY-MM-DD': { breakfast: [], lunch: [], dinner: [], snack: [] } }
+    };
+
+    let currentTab = 'products';
+    let prodStatusFilter = 'all';
+    let prodCatFilter = 'all';
+    let recipeFilter = 'all';
+    let activeProductId = null;
+    let pmDraft = {};
+    let activeRecipeId = null;
+    let editingRecipeId = null;
+    let rfSelectedTags = [];
+    let currentDiaryDate = getTodayISO();
+    let dmMealType = 'breakfast';
+    let dmSelectedProdIds = [];
+
+    function getTodayISO() {
+      const d = new Date();
+      const tzOffset = d.getTimezoneOffset() * 60000;
+      return new Date(d.getTime() - tzOffset).toISOString().slice(0, 10);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.products = Array.isArray(parsed.products) && parsed.products.length ? parsed.products : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+          state.recipes = Array.isArray(parsed.recipes) ? parsed.recipes : JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+          state.diary = parsed.diary && typeof parsed.diary === 'object' ? parsed.diary : {};
+          // Ensure any missing default fields exist
+          state.products.forEach(p => {
+            if (typeof p.count !== 'number') p.count = 0;
+            if (!p.status) p.status = 'new';
+          });
+        } else {
+          state = {
+            products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
+            recipes: JSON.parse(JSON.stringify(DEFAULT_RECIPES)),
+            diary: {}
+          };
+          saveState();
+        }
+      } catch (e) {
+        console.error(e);
+        state = {
+          products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
+          recipes: JSON.parse(JSON.stringify(DEFAULT_RECIPES)),
+          diary: {}
+        };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Не удалось сохранить в память браузера');
+      }
+    }
+
+    // Generate clean PNG apple-touch-icon on canvas for iOS Home Screen
+    function generateAppleTouchIcon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#5B6D4E';
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.beginPath();
+        ctx.arc(90, 92, 56, 0, Math.PI * 2);
+        ctx.fillStyle = '#FAF7F2';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(90, 92, 42, 0, Math.PI * 2);
+        ctx.strokeStyle = '#C8A86B';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([6, 6]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = '56px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🥑', 90, 95);
+        document.getElementById('dynamic-touch-icon').href = canvas.toDataURL('image/png');
+      } catch (e) {}
+    }
+
+    // =====================================================
+    // 3. NAVIGATION & UI HELPERS
+    // =====================================================
+    function switchTab(tabName, btn) {
+      currentTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (tabName === 'products') renderProducts();
+      if (tabName === 'allergens') renderAllergens();
+      if (tabName === 'recipes') renderRecipes();
+      if (tabName === 'diary') renderDiary();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =====================================================
+    // 4. PRODUCTS TAB
+    // =====================================================
+    function initCategoryChips() {
+      const wrap = document.getElementById('categoryFilterChips');
+      let html = `<button class="chip active" onclick="setCatFilter('all', this)">Все категории</button>`;
+      CATEGORIES.forEach(cat => {
+        html += `<button class="chip" onclick="setCatFilter('${escapeHtml(cat)}', this)">${escapeHtml(cat)}</button>`;
+      });
+      wrap.innerHTML = html;
+    }
+
+    function setStatusFilter(val, btn) {
+      prodStatusFilter = val;
+      document.querySelectorAll('#statusFilterChips .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
+    }
+
+    function setCatFilter(val, btn) {
+      prodCatFilter = val;
+      document.querySelectorAll('#categoryFilterChips .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
+    }
+
+    function clearProdSearch() {
+      document.getElementById('prodSearch').value = '';
+      renderProducts();
+    }
+
+    function updateStats() {
+      const total = state.products.length;
+      const triedOrIntro = state.products.filter(p => p.status === 'tried' || p.status === 'introduced' || p.count > 0).length;
+      const introduced = state.products.filter(p => p.status === 'introduced').length;
+
+      // Count how many of Big 9 allergen groups have been tried at least once
+      const triedAllergenGroups = new Set();
+      state.products.forEach(p => {
+        if (p.allergen && (p.status !== 'new' || p.count > 0)) {
+          triedAllergenGroups.add(p.allergen);
+        }
+      });
+
+      document.getElementById('statTriedCount').textContent = triedOrIntro;
+      document.getElementById('statTotalCount').textContent = 'из ' + total;
+      document.getElementById('statIntroducedCount').textContent = introduced;
+      document.getElementById('statAllergensCount').textContent = triedAllergenGroups.size + '/9';
+      const pct = total ? Math.min(100, Math.round((triedOrIntro / total) * 100)) : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function renderProducts() {
+      updateStats();
+      const q = document.getElementById('prodSearch').value.trim().toLowerCase();
+      document.getElementById('prodSearchClear').style.display = q ? 'block' : 'none';
+
+      const filtered = state.products.filter(p => {
+        if (q && !p.name.toLowerCase().includes(q) && !p.category.toLowerCase().includes(q) && !(p.allergen || '').toLowerCase().includes(q)) {
+          return false;
+        }
+        if (prodCatFilter !== 'all' && p.category !== prodCatFilter) return false;
+        if (prodStatusFilter === 'new' && p.status !== 'new') return false;
+        if (prodStatusFilter === 'tried' && p.status !== 'tried') return false;
+        if (prodStatusFilter === 'introduced' && p.status !== 'introduced') return false;
+        if (prodStatusFilter === 'allergen' && !p.allergen) return false;
+        if (prodStatusFilter === 'liked' && p.taste !== 'liked') return false;
+        return true;
+      });
+
+      const container = document.getElementById('productsListContainer');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">Ничего не найдено 🍃<br/>Попробуйте изменить фильтр или добавьте свой продукт.</div>`;
+        return;
+      }
+
+      // Group by category
+      const groups = {};
+      filtered.forEach(p => {
+        if (!groups[p.category]) groups[p.category] = [];
+        groups[p.category].push(p);
+      });
+
+      let html = '';
+      const orderedCats = [...CATEGORIES, ...Object.keys(groups).filter(c => !CATEGORIES.includes(c))];
+      orderedCats.forEach(cat => {
+        const items = groups[cat];
+        if (!items || !items.length) return;
+        const doneInCat = items.filter(i => i.status !== 'new').length;
+        html += `<div class="category-header"><span>${escapeHtml(cat)}</span><span>${doneInCat}/${items.length}</span></div>`;
+        html += `<div class="product-grid">`;
+        items.forEach(p => {
+          const statusBadge = p.status === 'introduced'
+            ? `<span class="badge badge-introduced">Введён</span>`
+            : p.status === 'tried'
+              ? `<span class="badge badge-tried">Пробовал</span>`
+              : `<span class="badge badge-new">Новый</span>`;
+
+          const allergenBadge = p.allergen
+            ? `<span class="badge badge-allergen">⚠️ ${escapeHtml(p.allergen)}</span>`
+            : '';
+
+          const reactionBadge = p.reaction === 'rash'
+            ? `<span class="badge badge-reaction-warn">🔴 Сыпь</span>`
+            : p.reaction === 'gi'
+              ? `<span class="badge badge-reaction-warn">🤢 ЖКТ</span>`
+              : '';
+
+          const tasteIcon = p.taste === 'liked' ? '😋' : p.taste === 'neutral' ? '😐' : p.taste === 'refused' ? '🙅' : '';
+          const countTxt = p.count > 0 ? `×${p.count}` : '';
+
+          html += `
+            <div class="product-item status-${p.status}" onclick="openProductDetail('${p.id}')">
+              <div class="prod-emoji">${escapeHtml(p.emoji || '🥗')}</div>
+              <div class="prod-info">
+                <div class="prod-name-row">
+                  <span class="prod-name">${escapeHtml(p.name)}</span>
+                  ${allergenBadge}
+                </div>
+                <div class="prod-meta">
+                  ${statusBadge}
+                  ${countTxt ? `<span><strong>${countTxt}</strong></span>` : ''}
+                  ${tasteIcon ? `<span>${tasteIcon}</span>` : ''}
+                  ${reactionBadge}
+                </div>
+              </div>
+              <button class="quick-plus" title="+1 касание" onclick="quickIncrementProduct(event, '${p.id}')">+1</button>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function quickIncrementProduct(e, id) {
+      e.stopPropagation();
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      p.count = (p.count || 0) + 1;
+      if (!p.firstDate) p.firstDate = getTodayISO();
+      if (p.status === 'new') p.status = 'tried';
+      else if (p.status === 'tried' && p.count >= 3 && (!p.reaction || p.reaction === 'clean')) {
+        p.status = 'introduced';
+      }
+      saveState();
+      renderProducts();
+      showToast(`${p.emoji} ${p.name}: предложено ×${p.count}`);
+    }
+
+    function openProductDetail(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      activeProductId = id;
+      pmDraft = {
+        status: p.status || 'new',
+        count: p.count || 0,
+        taste: p.taste || '',
+        reaction: p.reaction || ''
+      };
+
+      document.getElementById('pmTitle').textContent = `${p.emoji || '🥗'} ${p.name}`;
+      const ab = document.getElementById('pmAllergenBanner');
+      if (p.allergen) {
+        ab.style.display = 'block';
+        document.getElementById('pmAllergenBadge').textContent = `⚠️ Основной аллерген: ${p.allergen}`;
+      } else {
+        ab.style.display = 'none';
+      }
+
+      document.getElementById('pmTip6').textContent = p.tip6 || 'Мягкие брусочки размером с 2 пальца, легко давятся пальцами.';
+      document.getElementById('pmTip9').textContent = p.tip9 || 'Небольшие мягкие кусочки для пинцетного захвата.';
+      document.getElementById('pmFirstDate').value = p.firstDate || '';
+      document.getElementById('pmNotes').value = p.notes || '';
+      document.getElementById('pmDeleteWrap').style.display = p.custom ? 'block' : 'none';
+
+      syncProductModalUI();
+      openModal('productModal');
+    }
+
+    function syncProductModalUI() {
+      document.getElementById('pmCount').textContent = pmDraft.count;
+      document.querySelectorAll('#pmStatusRow .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.val === pmDraft.status);
+      });
+      document.querySelectorAll('#pmTasteRow .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.val === pmDraft.taste);
+      });
+      document.querySelectorAll('#pmReactionRow .seg-btn').forEach(b => {
+        b.classList.remove('active-ok', 'active-warn');
+        if (b.dataset.val === pmDraft.reaction) {
+          b.classList.add(pmDraft.reaction === 'clean' ? 'active-ok' : 'active-warn');
+        }
+      });
+    }
+
+    function pmSetStatus(val) {
+      pmDraft.status = val;
+      if (val !== 'new' && pmDraft.count === 0) pmDraft.count = 1;
+      if (val !== 'new' && !document.getElementById('pmFirstDate').value) {
+        document.getElementById('pmFirstDate').value = getTodayISO();
+      }
+      if (val === 'new') pmDraft.count = 0;
+      syncProductModalUI();
+    }
+
+    function pmChangeCount(delta) {
+      pmDraft.count = Math.max(0, pmDraft.count + delta);
+      if (pmDraft.count > 0 && pmDraft.status === 'new') {
+        pmDraft.status = 'tried';
+        if (!document.getElementById('pmFirstDate').value) {
+          document.getElementById('pmFirstDate').value = getTodayISO();
+        }
+      }
+      if (pmDraft.count === 0) pmDraft.status = 'new';
+      syncProductModalUI();
+    }
+
+    function pmSetTaste(val) {
+      pmDraft.taste = pmDraft.taste === val ? '' : val;
+      syncProductModalUI();
+    }
+
+    function pmSetReaction(val) {
+      pmDraft.reaction = pmDraft.reaction === val ? '' : val;
+      syncProductModalUI();
+    }
+
+    function saveProductDetail() {
+      const p = state.products.find(x => x.id === activeProductId);
+      if (!p) return;
+      p.status = pmDraft.status;
+      p.count = pmDraft.count;
+      p.taste = pmDraft.taste;
+      p.reaction = pmDraft.reaction;
+      p.firstDate = document.getElementById('pmFirstDate').value;
+      p.notes = document.getElementById('pmNotes').value.trim();
+      saveState();
+      closeModal('productModal');
+      if (currentTab === 'products') renderProducts();
+      if (currentTab === 'allergens') renderAllergens();
+      showToast('Сохранено');
+    }
+
+    function pmQuickAddToDiary() {
+      saveProductDetail();
+      const p = state.products.find(x => x.id === activeProductId);
+      if (!p) return;
+      const today = getTodayISO();
+      ensureDiaryDay(today);
+      const hour = new Date().getHours();
+      const slot = hour < 11 ? 'breakfast' : hour < 15 ? 'lunch' : hour < 18 ? 'snack' : 'dinner';
+      state.diary[today][slot].push({
+        id: 'd_' + Date.now(),
+        text: `${p.emoji} ${p.name}`,
+        productIds: [p.id],
+        allergens: p.allergen ? [p.allergen] : [],
+        note: ''
+      });
+      saveState();
+      showToast(`Добавлено в дневник на сегодня`);
+    }
+
+    function openAddProductModal() {
+      document.getElementById('newProdName').value = '';
+      document.getElementById('newProdEmoji').value = '🥗';
+      document.getElementById('newProdCat').value = 'Овощи';
+      document.getElementById('newProdAllergen').value = '';
+      document.getElementById('newProdTip6').value = '';
+      document.getElementById('newProdTip9').value = '';
+      openModal('addProductModal');
+    }
+
+    function createCustomProduct() {
+      const name = document.getElementById('newProdName').value.trim();
+      if (!name) {
+        showToast('Введите название продукта');
+        return;
+      }
+      const prod = makeProduct(
+        'custom_' + Date.now(),
+        name,
+        document.getElementById('newProdCat').value,
+        document.getElementById('newProdEmoji').value.trim() || '🥗',
+        document.getElementById('newProdAllergen').value,
+        document.getElementById('newProdTip6').value.trim() || 'Мягкие брусочки, легко давятся между пальцами.',
+        document.getElementById('newProdTip9').value.trim() || 'Небольшие мягкие кусочки для пинцетного захвата.'
+      );
+      prod.custom = true;
+      state.products.unshift(prod);
+      saveState();
+      closeModal('addProductModal');
+      renderProducts();
+      showToast(`Добавлено: ${prod.name}`);
+    }
+
+    function deleteCustomProduct() {
+      const p = state.products.find(x => x.id === activeProductId);
+      if (!p || !p.custom) return;
+      if (!confirm(`Удалить продукт «${p.name}»?`)) return;
+      state.products = state.products.filter(x => x.id !== activeProductId);
+      saveState();
+      closeModal('productModal');
+      renderProducts();
+      showToast('Продукт удалён');
+    }
+
+    // =====================================================
+    // 5. ALLERGENS TAB (BIG 9)
+    // =====================================================
+    function renderAllergens() {
+      const container = document.getElementById('allergensContainer');
+      let html = '';
+
+      BIG9_ALLERGENS.forEach(ag => {
+        const linked = state.products.filter(p => p.allergen === ag.id);
+        const totalExposures = linked.reduce((sum, p) => sum + (p.count || 0), 0);
+        const hasReaction = linked.some(p => p.reaction === 'rash' || p.reaction === 'gi');
+        const firstDates = linked.map(p => p.firstDate).filter(Boolean).sort();
+        const firstDate = firstDates[0] || '';
+
+        let statusBadge = `<span class="badge badge-new">Ещё не вводили</span>`;
+        if (hasReaction) {
+          statusBadge = `<span class="badge badge-reaction-warn">⚠️ Была реакция</span>`;
+        } else if (totalExposures >= 3) {
+          statusBadge = `<span class="badge badge-introduced">Введён (${totalExposures}×)</span>`;
+        } else if (totalExposures > 0) {
+          statusBadge = `<span class="badge badge-tried">В процессе (${totalExposures}/3)</span>`;
+        }
+
+        let dotsHtml = '';
+        for (let i = 0; i < 3; i++) {
+          const cls = i < totalExposures ? (hasReaction ? 'warn' : 'filled') : '';
+          dotsHtml += `<span class="exposure-dot ${cls}"></span>`;
+        }
+
+        html += `
+          <div class="allergen-card">
+            <div class="allergen-top">
+              <div class="allergen-title">
+                <span>${ag.emoji}</span>
+                <span>${escapeHtml(ag.id)}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="allergen-dots" title="Первые 3 пробы">${dotsHtml}</div>
+                ${statusBadge}
+              </div>
+            </div>
+            <div style="font-size:13px; color:var(--text-muted); margin-bottom:4px;">${escapeHtml(ag.desc)}</div>
+            ${firstDate ? `<div style="font-size:12px; color:var(--primary-dark); margin-bottom:6px;">Первая проба: ${formatDateShort(firstDate)}</div>` : ''}
+            <div class="allergen-items">
+              ${linked.map(p => `
+                <button class="mini-prod-pill ${p.status !== 'new' ? 'done' : ''}" onclick="openProductDetail('${p.id}')">
+                  <span>${escapeHtml(p.emoji)} ${escapeHtml(p.name)}</span>
+                  ${p.count > 0 ? `<strong>×${p.count}</strong>` : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // =====================================================
+    // 6. RECIPES TAB
+    // =====================================================
+    function setRecipeFilter(val, btn) {
+      recipeFilter = val;
+      document.querySelectorAll('#recipeTagChips .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderRecipes();
+    }
+
+    function clearRecipeSearch() {
+      document.getElementById('recipeSearch').value = '';
+      renderRecipes();
+    }
+
+    function renderRecipes() {
+      const q = document.getElementById('recipeSearch').value.trim().toLowerCase();
+      document.getElementById('recipeSearchClear').style.display = q ? 'block' : 'none';
+
+      const filtered = state.recipes.filter(r => {
+        if (recipeFilter === 'fav' && !r.fav) return false;
+        if (recipeFilter !== 'all' && recipeFilter !== 'fav' && !(r.tags || []).includes(recipeFilter)) return false;
+        if (q) {
+          const hay = `${r.title} ${r.ingredients} ${r.steps} ${r.note || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('recipesListContainer');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">Рецептов пока нет 📖<br/>Нажмите «+ Рецепт», чтобы сохранить любимые идеи.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => `
+        <div class="recipe-card" onclick="openRecipeView('${r.id}')">
+          <div class="recipe-head">
+            <h3 class="recipe-title">${escapeHtml(r.title)}</h3>
+            <button class="fav-btn" onclick="toggleRecipeFav(event, '${r.id}')" title="Адаму зашло">
+              ${r.fav ? '❤️' : '🤍'}
+            </button>
+          </div>
+          <div class="tag-row">
+            ${(r.tags || []).map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('')}
+          </div>
+          <div class="recipe-ing-preview">${escapeHtml((r.ingredients || '').replace(/\n/g, ' · '))}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleRecipeFav(e, id) {
+      e.stopPropagation();
+      const r = state.recipes.find(x => x.id === id);
+      if (!r) return;
+      r.fav = !r.fav;
+      saveState();
+      renderRecipes();
+    }
+
+    function openRecipeView(id) {
+      const r = state.recipes.find(x => x.id === id);
+      if (!r) return;
+      activeRecipeId = id;
+      document.getElementById('rvTitle').textContent = (r.fav ? '❤️ ' : '📖 ') + r.title;
+      document.getElementById('rvTags').innerHTML = (r.tags || []).map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('');
+      document.getElementById('rvIngredients').textContent = r.ingredients || '—';
+      document.getElementById('rvSteps').textContent = r.steps || '—';
+      if (r.note) {
+        document.getElementById('rvNoteWrap').style.display = 'block';
+        document.getElementById('rvNote').textContent = r.note;
+      } else {
+        document.getElementById('rvNoteWrap').style.display = 'none';
+      }
+      openModal('recipeViewModal');
+    }
+
+    function openRecipeFormModal(recipeToEdit = null) {
+      editingRecipeId = recipeToEdit ? recipeToEdit.id : null;
+      document.getElementById('rfModalTitle').textContent = recipeToEdit ? '✏️ Редактировать рецепт' : '📖 Новый рецепт';
+      document.getElementById('rfTitle').value = recipeToEdit ? recipeToEdit.title : '';
+      document.getElementById('rfIngredients').value = recipeToEdit ? recipeToEdit.ingredients : '';
+      document.getElementById('rfSteps').value = recipeToEdit ? recipeToEdit.steps : '';
+      document.getElementById('rfNote').value = recipeToEdit ? (recipeToEdit.note || '') : '';
+      document.getElementById('rfFav').checked = recipeToEdit ? !!recipeToEdit.fav : false;
+      rfSelectedTags = recipeToEdit ? [...(recipeToEdit.tags || [])] : [];
+      renderRecipeTagSelector();
+      openModal('recipeFormModal');
+    }
+
+    function renderRecipeTagSelector() {
+      const wrap = document.getElementById('rfTagsWrap');
+      wrap.innerHTML = RECIPE_TAGS.map(t => `
+        <button type="button" class="tag-check ${rfSelectedTags.includes(t) ? 'selected' : ''}" onclick="toggleRfTag('${t}')">${t}</button>
+      `).join('');
+    }
+
+    function toggleRfTag(tag) {
+      if (rfSelectedTags.includes(tag)) rfSelectedTags = rfSelectedTags.filter(x => x !== tag);
+      else rfSelectedTags.push(tag);
+      renderRecipeTagSelector();
+    }
+
+    function saveRecipeForm() {
+      const title = document.getElementById('rfTitle').value.trim();
+      if (!title) {
+        showToast('Введите название рецепта');
+        return;
+      }
+      const data = {
+        id: editingRecipeId || ('rec_' + Date.now()),
+        title,
+        tags: [...rfSelectedTags],
+        ingredients: document.getElementById('rfIngredients').value.trim(),
+        steps: document.getElementById('rfSteps').value.trim(),
+        note: document.getElementById('rfNote').value.trim(),
+        fav: document.getElementById('rfFav').checked
+      };
+
+      if (editingRecipeId) {
+        const idx = state.recipes.findIndex(r => r.id === editingRecipeId);
+        if (idx >= 0) state.recipes[idx] = data;
+      } else {
+        state.recipes.unshift(data);
+      }
+
+      saveState();
+      closeModal('recipeFormModal');
+      renderRecipes();
+      showToast('Рецепт сохранён');
+    }
+
+    function editViewedRecipe() {
+      const r = state.recipes.find(x => x.id === activeRecipeId);
+      closeModal('recipeViewModal');
+      if (r) openRecipeFormModal(r);
+    }
+
+    function deleteViewedRecipe() {
+      const r = state.recipes.find(x => x.id === activeRecipeId);
+      if (!r) return;
+      if (!confirm(`Удалить рецепт «${r.title}»?`)) return;
+      state.recipes = state.recipes.filter(x => x.id !== activeRecipeId);
+      saveState();
+      closeModal('recipeViewModal');
+      renderRecipes();
+      showToast('Рецепт удалён');
+    }
+
+    function addViewedRecipeToDiary() {
+      const r = state.recipes.find(x => x.id === activeRecipeId);
+      if (!r) return;
+      const today = getTodayISO();
+      ensureDiaryDay(today);
+      let slot = 'lunch';
+      if ((r.tags || []).includes('Завтрак')) slot = 'breakfast';
+      else if ((r.tags || []).includes('Ужин')) slot = 'dinner';
+      else if ((r.tags || []).includes('Перекус')) slot = 'snack';
+
+      state.diary[today][slot].push({
+        id: 'd_' + Date.now(),
+        text: `📖 ${r.title}`,
+        productIds: [],
+        allergens: [],
+        note: ''
+      });
+      saveState();
+      closeModal('recipeViewModal');
+      showToast('Рецепт добавлен в дневник на сегодня');
+    }
+
+    // =====================================================
+    // 7. DIARY TAB
+    // =====================================================
+    const MEAL_SLOTS = [
+      { key: 'breakfast', label: 'Завтрак', emoji: '🌅' },
+      { key: 'lunch', label: 'Обед', emoji: '☀️' },
+      { key: 'snack', label: 'Перекус', emoji: '🍎' },
+      { key: 'dinner', label: 'Ужин', emoji: '🌙' }
+    ];
+
+    function ensureDiaryDay(dateISO) {
+      if (!state.diary[dateISO]) {
+        state.diary[dateISO] = { breakfast: [], lunch: [], snack: [], dinner: [] };
+      }
+      MEAL_SLOTS.forEach(s => {
+        if (!Array.isArray(state.diary[dateISO][s.key])) state.diary[dateISO][s.key] = [];
+      });
+    }
+
+    function formatDateShort(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y}`;
+    }
+
+    function formatDateHuman(iso) {
+      const today = getTodayISO();
+      const d = new Date(iso + 'T12:00:00');
+      const diffDays = Math.round((new Date(iso + 'T12:00:00') - new Date(today + 'T12:00:00')) / 86400000);
+      const opts = { weekday: 'short', day: 'numeric', month: 'long' };
+      const str = d.toLocaleDateString('ru-RU', opts);
+      if (diffDays === 0) return `Сегодня · ${str}`;
+      if (diffDays === -1) return `Вчера · ${str}`;
+      if (diffDays === 1) return `Завтра · ${str}`;
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function shiftDiaryDate(delta) {
+      const d = new Date(currentDiaryDate + 'T12:00:00');
+      d.setDate(d.getDate() + delta);
+      const tzOffset = d.getTimezoneOffset() * 60000;
+      currentDiaryDate = new Date(d.getTime() - tzOffset).toISOString().slice(0, 10);
+      renderDiary();
+    }
+
+    function onDiaryDatePick() {
+      const val = document.getElementById('diaryDateInput').value;
+      if (val) {
+        currentDiaryDate = val;
+        renderDiary();
+      }
+    }
+
+    function calcWeeklyVariety() {
+      const uniqueIds = new Set();
+      const base = new Date(currentDiaryDate + 'T12:00:00');
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(base);
+        d.setDate(d.getDate() - i);
+        const iso = d.toISOString().slice(0, 10);
+        const day = state.diary[iso];
+        if (!day) continue;
+        MEAL_SLOTS.forEach(s => {
+          (day[s.key] || []).forEach(entry => {
+            (entry.productIds || []).forEach(pid => uniqueIds.add(pid));
+          });
+        });
+      }
+      return uniqueIds.size;
+    }
+
+    function renderDiary() {
+      document.getElementById('diaryDateLabel').textContent = formatDateHuman(currentDiaryDate);
+      document.getElementById('diaryDateInput').value = currentDiaryDate;
+
+      const variety = calcWeeklyVariety();
+      document.getElementById('weeklyVarietyStat').textContent = `${variety} разных продуктов`;
+
+      const dayData = state.diary[currentDiaryDate] || { breakfast: [], lunch: [], snack: [], dinner: [] };
+      const container = document.getElementById('diaryMealsContainer');
+
+      container.innerHTML = MEAL_SLOTS.map(slot => {
+        const entries = dayData[slot.key] || [];
+        return `
+          <div class="meal-section">
+            <div class="meal-header">
+              <div class="meal-title"><span>${slot.emoji}</span> <span>${slot.label}</span></div>
+              <button class="meal-add-btn" onclick="openDiaryAddModal('${slot.key}', '${slot.label}')">+ Добавить</button>
+            </div>
+            ${entries.length ? entries.map(en => `
+              <div class="diary-entry">
+                <div>
+                  <div class="diary-entry-text">${escapeHtml(en.text)}</div>
+                  ${(en.allergens && en.allergens.length) ? `<div style="margin-top:4px;">${en.allergens.map(a => `<span class="badge badge-allergen">⚠️ ${escapeHtml(a)}</span>`).join(' ')}</div>` : ''}
+                  ${en.note ? `<div class="diary-entry-note">${escapeHtml(en.note)}</div>` : ''}
+                </div>
+                <button class="diary-del" onclick="deleteDiaryEntry('${slot.key}', '${en.id}')">✕</button>
+              </div>
+            `).join('') : `<div style="font-size:13px; color:var(--text-muted); padding:2px 0;">Пока пусто</div>`}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDiaryAddModal(mealKey, mealLabel) {
+      dmMealType = mealKey;
+      dmSelectedProdIds = [];
+      document.getElementById('dmTitle').textContent = `🍽️ ${mealLabel}`;
+      document.getElementById('dmProdSearch').value = '';
+      document.getElementById('dmCustomText').value = '';
+      document.getElementById('dmNote').value = '';
+      document.getElementById('dmAutoCount').checked = true;
+
+      // Populate recipe select
+      const sel = document.getElementById('dmRecipeSelect');
+      sel.innerHTML = `<option value="">— Не выбран —</option>` +
+        state.recipes.map(r => `<option value="${r.id}">${escapeHtml(r.title)}</option>`).join('');
+
+      renderDiaryProductPicker();
+      openModal('diaryModal');
+    }
+
+    function renderDiaryProductPicker() {
+      const q = document.getElementById('dmProdSearch').value.trim().toLowerCase();
+      const list = state.products.filter(p => !q || p.name.toLowerCase().includes(q));
+      const wrap = document.getElementById('dmProdPicker');
+      wrap.innerHTML = list.slice(0, 40).map(p => `
+        <button type="button" class="picker-item ${dmSelectedProdIds.includes(p.id) ? 'selected' : ''}" onclick="toggleDmProd('${p.id}')">
+          ${escapeHtml(p.emoji)} ${escapeHtml(p.name)}
+        </button>
+      `).join('');
+    }
+
+    function toggleDmProd(id) {
+      if (dmSelectedProdIds.includes(id)) dmSelectedProdIds = dmSelectedProdIds.filter(x => x !== id);
+      else dmSelectedProdIds.push(id);
+      renderDiaryProductPicker();
+    }
+
+    function saveDiaryEntry() {
+      const recId = document.getElementById('dmRecipeSelect').value;
+      const customText = document.getElementById('dmCustomText').value.trim();
+      const note = document.getElementById('dmNote').value.trim();
+      const autoCount = document.getElementById('dmAutoCount').checked;
+
+      const selectedProds = dmSelectedProdIds.map(id => state.products.find(p => p.id === id)).filter(Boolean);
+      const rec = recId ? state.recipes.find(r => r.id === recId) : null;
+
+      const parts = [];
+      if (rec) parts.push(`📖 ${rec.title}`);
+      if (selectedProds.length) parts.push(selectedProds.map(p => `${p.emoji} ${p.name}`).join(', '));
+      if (customText) parts.push(customText);
+
+      if (!parts.length) {
+        showToast('Выберите продукт, рецепт или введите запись');
+        return;
+      }
+
+      const allergens = [...new Set(selectedProds.map(p => p.allergen).filter(Boolean))];
+
+      ensureDiaryDay(currentDiaryDate);
+      state.diary[currentDiaryDate][dmMealType].push({
+        id: 'd_' + Date.now(),
+        text: parts.join(' + '),
+        productIds: selectedProds.map(p => p.id),
+        allergens,
+        note
+      });
+
+      if (autoCount && selectedProds.length) {
+        selectedProds.forEach(p => {
+          p.count = (p.count || 0) + 1;
+          if (!p.firstDate) p.firstDate = currentDiaryDate;
+          if (p.status === 'new') p.status = 'tried';
+        });
+      }
+
+      saveState();
+      closeModal('diaryModal');
+      renderDiary();
+      updateStats();
+      showToast('Запись добавлена в дневник');
+    }
+
+    function deleteDiaryEntry(slotKey, entryId) {
+      if (!state.diary[currentDiaryDate]) return;
+      state.diary[currentDiaryDate][slotKey] = state.diary[currentDiaryDate][slotKey].filter(x => x.id !== entryId);
+      saveState();
+      renderDiary();
+    }
+
+    // =====================================================
+    // 8. SETTINGS, BACKUP & EXPORT
+    // =====================================================
+    function openSettingsModal() {
+      openModal('settingsModal');
+    }
+
+    function exportBackupJSON() {
+      const payload = {
+        app: 'Тарелка Адама (BLW)',
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `tarelka-adama-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Резервная копия скачана');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const imported = parsed.data || parsed;
+          if (!Array.isArray(imported.products)) throw new Error('Invalid format');
+          state = {
+            products: imported.products,
+            recipes: Array.isArray(imported.recipes) ? imported.recipes : [],
+            diary: imported.diary || {}
+          };
+          saveState();
+          closeModal('settingsModal');
+          renderProducts();
+          renderAllergens();
+          renderRecipes();
+          renderDiary();
+          showToast('Данные успешно восстановлены!');
+        } catch (err) {
+          alert('Не удалось прочитать файл резервной копии. Убедитесь, что это JSON-файл из приложения.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function copySummaryText() {
+      const intro = state.products.filter(p => p.status === 'introduced');
+      const tried = state.products.filter(p => p.status === 'tried');
+      const reactions = state.products.filter(p => p.reaction === 'rash' || p.reaction === 'gi');
+
+      let text = `Тарелка Адама — Отчёт по прикорму (${formatDateShort(getTodayISO())})\n\n`;
+      text += `✅ Введены (${intro.length}): ${intro.map(p => p.name).join(', ') || 'пока нет'}\n\n`;
+      text += `🥄 Пробовал (${tried.length}): ${tried.map(p => `${p.name} (×${p.count})`).join(', ') || 'пока нет'}\n\n`;
+      text += `⚠️ Реакции: ${reactions.map(p => `${p.name} (${p.reaction === 'rash' ? 'сыпь' : 'ЖКТ'})`).join(', ') || 'не отмечены'}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Отчёт скопирован в буфер обмена'));
+      } else {
+        prompt('Скопируйте отчёт:', text);
+      }
+    }
+
+    function resetAllData() {
+      if (!confirm('Сбросить все отметки продуктов, рецепты и дневник к начальному состоянию? Советуем сначала скачать резервную копию.')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      loadState();
+      closeModal('settingsModal');
+      renderProducts();
+      renderAllergens();
+      renderRecipes();
+      renderDiary();
+      showToast('Данные сброшены');
+    }
+
+    // =====================================================
+    // 9. BOOTSTRAP
+    // =====================================================
+    loadState();
+    generateAppleTouchIcon();
+    initCategoryChips();
+    renderProducts();
+  </script>
+</body>
+</html>
